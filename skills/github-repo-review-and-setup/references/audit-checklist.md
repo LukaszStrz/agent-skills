@@ -37,6 +37,7 @@ Severity: **High** = default branch or supply chain can be altered without revie
 | `actions_fork_pr_approval` | Public repo: `all_external_contributors` | Outside PRs run workflows after one merged PR | Medium |
 | `workflows` | CI exists and its aggregate job name is known **before** required checks are configured | Required check that never reports blocks every merge | High (ordering) |
 | `environments` | A release environment exists for publish jobs when publishing to a registry | Publish job ungated | Medium |
+| `workflows` (AI review) | If an AI review workflow exists: never triggers on `synchronize` or `reopened`, reviews at most once automatically (on ready), has `cancel-in-progress: false`, and is not a required check. See [claude-pr-review.md](claude-pr-review.md) | Every push bills a paid review; a skipped review blocks merges | Medium |
 
 ### Security features
 

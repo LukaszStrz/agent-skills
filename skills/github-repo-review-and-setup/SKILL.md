@@ -34,7 +34,7 @@ It adds the GitHub-specific knowledge that the rest of the pack lacks and delega
 | Research | `source-driven-development` | Which settings and API fields to verify, and the rule that web summaries are leads, not authority |
 | Audit | none | `scripts/audit.sh` and [references/audit-checklist.md](references/audit-checklist.md) |
 | Plan | `planning-and-task-breakdown` | The dependency-ordering rules below |
-| Apply | `incremental-implementation`, `git-workflow-and-versioning`, `ci-cd-and-automation`, `security-and-hardening` (supply chain) | [references/apply-playbook.md](references/apply-playbook.md): exact mutations, approval tiers, rollback |
+| Apply | `incremental-implementation`, `git-workflow-and-versioning`, `ci-cd-and-automation`, `security-and-hardening` (supply chain) | [references/apply-playbook.md](references/apply-playbook.md): exact mutations, approval tiers, rollback; [references/claude-pr-review.md](references/claude-pr-review.md) for cost-bounded Claude PR review |
 | High-risk steps | `doubt-driven-development` | Which steps count as high-risk |
 | Verify and hand over | `code-review-and-quality`, `shipping-and-launch`, `documentation-and-adrs` | Re-audit diff, and ADRs for non-obvious settings |
 
@@ -103,7 +103,7 @@ Put each step in an approval tier from [references/apply-playbook.md](references
 
 - A PR rule that requires approvals can never be satisfied by the only maintainer. Require a PR with **zero** approvals and make required status checks the gate.
 - Do not add a standing admin bypass. If a break-glass path is wanted, scope it to `pull_request` mode, or rely on the fact that admins can disable a ruleset.
-- AI reviewers and similar integrations are advisory: never required checks, and added only once the user has chosen a provider.
+- AI reviewers and similar integrations are advisory: never required checks, and added only once the user has chosen a provider. For Claude, set it up with [references/claude-pr-review.md](references/claude-pr-review.md): one automatic review when a PR is ready, later reviews only on request.
 - CODEOWNERS and required reviewers add nothing for one person; skip them until there is a second maintainer.
 
 ## Common Rationalizations
