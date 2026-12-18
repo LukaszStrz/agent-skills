@@ -12,7 +12,7 @@
       "version": "0.6.19",
       "source": {
         "source": "github",
-        "repo": "addyosmani/agent-skills"
+        "repo": "LukaszStrz/agent-skills"
       },
       "description": "Production-grade engineering skills covering every phase of software development: spec, plan, build, verify, review, and ship.",
       "homepage": "https://github.com/addyosmani/agent-skills",
